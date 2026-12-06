@@ -113,13 +113,38 @@ assert.ok(iowa.location.mapsUrl.startsWith("https://www.google.com/maps/"));
 assert.strictEqual(iowa.media, true);
 assert.strictEqual(iowa.mediaApi, lsu.mediaApi);
 assert.strictEqual(
-  JSON.stringify(iowa.items.map((item) => item.id)),
-  JSON.stringify(alabama.items.map((item) => item.id)),
+  JSON.stringify(iowa.items.map((item) => [item.id, item.target, item.section, item.singular])),
+  JSON.stringify([
+    ["red-bull", 6, "drink", "can"],
+    ["orange-vodka", 1, "drink", "bottle"],
+    ["vodka", 1, "drink", "bottle"],
+    ["champagne", 4, "drink", "bottle"],
+    ["dolly-shots", 1, "drink", "bottle"],
+    ["beer", 3, "drink", "twelve-pack"],
+    ["high-noons", 36, "drink", "can"],
+    ["nutrl", 36, "drink", "can"],
+    ["hard-mountain-dew", 2, "drink", "twelve-pack"],
+    ["diet-soda", 12, "drink", "can"],
+    ["regular-soda", 12, "drink", "can"],
+    ["water", 2, "drink", "twelve-pack"],
+    ["pineapple-juice", 1, "drink", "bottle"],
+    ["cranberry-juice", 1, "drink", "bottle"],
+    ["bloody-mary-mix", 1, "drink", "bottle"],
+    ["orange-juice", 1, "drink", "bottle"],
+    ["vol-bomb-cups", 24, "drink", "cup"],
+  ]),
 );
+assert.strictEqual(iowa.items.find((item) => item.id === "vol-bomb-cups").hint, "For Vol bombs");
+assert.ok(iowa.items.every((item) => item.section === "drink"));
+assert.ok(!iowa.items.some((item) => item.id === "cheese-slices" || item.id === "chick-fil-a-biscuits"));
 assert.ok(!iowa.items.some((item) => /^ice\b|\bice$/i.test(item.name)));
 assert.ok(!iowa.items.some((item) => item.id === "mustard-bottles" || item.id === "golf-balls" || item.id === "funny-kiffin-sign"));
 assert.ok(!iowa.covered && !iowa.celebration.includes("birthday"));
-assert.ok(iowa.foodNote.startsWith("Menu: Hamburgers, Hotdogs"));
+assert.strictEqual(iowa.foodNote, "Catering options TBD");
+assert.strictEqual(iowa.foodAddLabel, "Add your own food");
+assert.strictEqual(iowa.foodAddHint, "Bringing food? Add it in your own words.");
+assert.ok(appSource.includes("game.foodAddLabel"));
+assert.ok(!/Menu: Hamburgers|Ordered for 20/.test(iowa.foodNote));
 assert.ok(!/No account and no app/i.test(JSON.stringify(iowa) + appSource));
 assert.strictEqual(fs.readFileSync("index.html", "utf8").includes('data-game="iowa"'), true);
 assert.ok(fs.readFileSync("lsu/index.html", "utf8").includes('data-game="lsu"'));

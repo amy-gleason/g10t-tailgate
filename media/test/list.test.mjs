@@ -197,6 +197,14 @@ test("iowa writes go only to the Iowa list and start with the seven usual guests
     assert.ok(calls.filter((call) => call.method === "POST").every((call) => call.game === "iowa"));
     const lsuOnly = await post(mf, "/v1/iowa/bring", { op: "add", itemId: "funny-kiffin-sign", name: "Riley", qty: 1, note: "" });
     assert.notEqual(lsuOnly.status, 200);
+    const noCheese = await post(mf, "/v1/iowa/bring", { op: "add", itemId: "cheese-slices", name: "Riley", qty: 1, note: "" });
+    assert.notEqual(noCheese.status, 200);
+    const mix = await post(mf, "/v1/iowa/bring", { op: "add", itemId: "bloody-mary-mix", name: "Riley", qty: 1, note: "" });
+    assert.equal(mix.status, 200);
+    const cups = await post(mf, "/v1/iowa/bring", { op: "add", itemId: "vol-bomb-cups", name: "Riley", qty: 24, note: "" });
+    assert.equal(cups.status, 200);
+    const juice = await post(mf, "/v1/iowa/bring", { op: "add", itemId: "orange-juice", name: "Riley", qty: 1, note: "" });
+    assert.equal(juice.status, 200);
   } finally {
     await mf.dispose();
   }

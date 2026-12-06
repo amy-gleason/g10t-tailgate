@@ -1048,7 +1048,7 @@
   }
   function Ye(e) {
     let t = f("", {
-        placeholder: "Chips, a speaker, napkins",
+        placeholder: e === "food" ? "Chips, slaw, cookies" : "Chips, a speaker, napkins",
         maxLength: "40",
       }),
       n = f("", { placeholder: "bags", maxLength: "24" }),
@@ -1369,8 +1369,10 @@
       ...de.map(W),
       Z(
         "food",
-        "Add other food",
-        "Bringing other food? Add it in your own words.",
+        game.foodAddLabel || (de.length ? "Add other food" : "Add your own food"),
+        game.foodAddHint || (de.length
+          ? "Bringing other food? Add it in your own words."
+          : "Bringing food? Add it in your own words."),
       ),
     ),
       otherBody &&

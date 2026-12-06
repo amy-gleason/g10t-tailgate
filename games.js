@@ -208,8 +208,45 @@
       kickoff: "12:00 PM ET on ABC/ESPN",
       heading: "Tennessee vs Iowa, Neyland Stadium",
       leads: LEADS,
-      foodNote: "Menu: " + MENU,
-      items: itemsFor(),
+      foodNote: "Catering options TBD",
+      foodAddLabel: "Add your own food",
+      foodAddHint: "Bringing food? Add it in your own words.",
+      items: itemsFor()
+        .filter(function (item) {
+          return item.id !== "cheese-slices";
+        })
+        .concat([
+          {
+            id: "bloody-mary-mix",
+            name: "Bloody Mary mix",
+            singular: "bottle",
+            plural: "bottles",
+            target: 1,
+            hint: "",
+            countHint: "Count bottles.",
+            section: "drink",
+          },
+          {
+            id: "orange-juice",
+            name: "Orange juice",
+            singular: "bottle",
+            plural: "bottles",
+            target: 1,
+            hint: "",
+            countHint: "Count bottles.",
+            section: "drink",
+          },
+          {
+            id: "vol-bomb-cups",
+            name: "Vol Bomb cups",
+            singular: "cup",
+            plural: "cups",
+            target: 24,
+            hint: "For Vol bombs",
+            countHint: "Count cups.",
+            section: "drink",
+          },
+        ]),
       location: locationFor(),
       locationPlacement: "top",
       seedAttendees: true,
