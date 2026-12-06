@@ -97,12 +97,13 @@ assert.strictEqual(kentucky.mediaApi, lsu.mediaApi);
 assert.ok(!alabama.media);
 assert.ok(!alabama.mediaApi);
 
-// Iowa: CFP first round, Saturday Dec 19, 2026, noon ET (11:00 AM CT).
+// Iowa: CFP first round, Saturday Dec 19, 2026, 12:00 PM ET.
 assert.strictEqual(iowa.pageTitle, "Tennessee vs Iowa");
 assert.strictEqual(iowa.banner, "Tennessee vs Iowa");
 assert.strictEqual(iowa.telegraphTitle, "G10T tailgate Iowa");
 assert.strictEqual(iowa.date, "Saturday, December 19, 2026");
-assert.ok(iowa.kickoff.includes("11:00 AM CT") && iowa.kickoff.includes("12:00 PM ET"));
+assert.strictEqual(iowa.kickoff, "12:00 PM ET on ABC/ESPN");
+assert.ok(!iowa.kickoff.includes("CT"));
 assert.ok(/College Football Playoff/.test(iowa.celebration) && /First Round/.test(iowa.celebration));
 assert.strictEqual(iowa.heading, "Tennessee vs Iowa, Neyland Stadium");
 assert.strictEqual(iowa.seedAttendees, true);

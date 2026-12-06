@@ -205,7 +205,7 @@
       celebration: "College Football Playoff \u00b7 First Round",
       banner: "Tennessee vs Iowa",
       date: "Saturday, December 19, 2026",
-      kickoff: "12:00 PM ET (11:00 AM CT) on ABC/ESPN",
+      kickoff: "12:00 PM ET on ABC/ESPN",
       heading: "Tennessee vs Iowa, Neyland Stadium",
       leads: LEADS,
       foodNote: "Menu: " + MENU,
