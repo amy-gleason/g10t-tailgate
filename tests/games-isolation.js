@@ -14,7 +14,8 @@ const games = context.window.TAILGATE_GAMES;
 const alabama = games.alabama;
 const kentucky = games.kentucky;
 const lsu = games.lsu;
-const paths = [alabama.telegraphPath, kentucky.telegraphPath, lsu.telegraphPath];
+const iowa = games.iowa;
+const paths = [alabama.telegraphPath, kentucky.telegraphPath, lsu.telegraphPath, iowa.telegraphPath];
 
 assert.strictEqual(
   JSON.stringify(paths),
@@ -22,9 +23,10 @@ assert.strictEqual(
     "G10T-tailgate-data-10-15",
     "G10T-tailgate-Kentucky-10-26",
     "G10T-tailgate-LSU-11-08",
+    "G10T-tailgate-Iowa-12-06",
   ]),
 );
-assert.strictEqual(new Set(paths).size, 3);
+assert.strictEqual(new Set(paths).size, 4);
 
 assert.strictEqual(lsu.kickoff, "3:30 PM ET");
 assert.strictEqual(lsu.schedule, undefined);
@@ -70,21 +72,12 @@ assert.ok(lsu.covered[1].detail.includes("24 individual drinks"));
 assert.ok(!/high noon|nutrl|twelve-pack|brand/i.test(lsu.covered[1].detail) || /not a specific brand/i.test(lsu.covered[1].detail));
 assert.ok(/not set/i.test(lsu.covered[2].detail));
 assert.strictEqual(lsu.celebration, "(also Amy\u2019s 55th birthday)");
-assert.strictEqual(
-  JSON.stringify(lsu.weather),
-  JSON.stringify({
-    place: "Knoxville",
-    latitude: 35.955,
-    longitude: -83.925,
-    gameDate: "2026-11-21",
-    timeZone: "America/New_York",
-    sourceName: "National Weather Service",
-    sourceUrl: "https://forecast.weather.gov/MapClick.php?lat=35.9550&lon=-83.9250",
-  }),
-);
+assert.strictEqual(lsu.weather, undefined);
+assert.strictEqual(iowa.weather, undefined);
 assert.strictEqual(kentucky.weather, undefined);
 assert.strictEqual(alabama.weather, undefined);
-assert.ok(fs.readFileSync("index.html", "utf8").includes("weather.js"));
+assert.ok(!fs.readFileSync("index.html", "utf8").includes("weather.js"));
+assert.ok(!fs.readFileSync("lsu/index.html", "utf8").includes("weather.js"));
 assert.ok(!fs.readFileSync("kentucky/index.html", "utf8").includes("weather.js"));
 assert.ok(!fs.readFileSync("alabama/index.html", "utf8").includes("weather.js"));
 assert.ok(!/Daytime temperature \d/.test(fs.readFileSync("weather.js", "utf8")));
@@ -94,12 +87,42 @@ assert.ok(!lsu.location.status);
 assert.strictEqual(kentucky.location.status, "confirm");
 assert.ok(!kentucky.celebration && !alabama.celebration);
 assert.strictEqual(lsu.seedAttendees, false);
+assert.strictEqual(lsu.past, true);
+assert.strictEqual(iowa.past, false);
+assert.strictEqual(alabama.past && kentucky.past, true);
 assert.strictEqual(lsu.media, true);
 assert.strictEqual(lsu.mediaApi, "https://g10t-tailgate-media.g10t-tailgate.workers.dev");
 assert.strictEqual(kentucky.media, true);
 assert.strictEqual(kentucky.mediaApi, lsu.mediaApi);
 assert.ok(!alabama.media);
 assert.ok(!alabama.mediaApi);
+
+// Iowa: CFP first round, Saturday Dec 19, 2026, noon ET (11:00 AM CT).
+assert.strictEqual(iowa.pageTitle, "Tennessee vs Iowa");
+assert.strictEqual(iowa.banner, "Tennessee vs Iowa");
+assert.strictEqual(iowa.telegraphTitle, "G10T tailgate Iowa");
+assert.strictEqual(iowa.date, "Saturday, December 19, 2026");
+assert.ok(iowa.kickoff.includes("11:00 AM CT") && iowa.kickoff.includes("12:00 PM ET"));
+assert.ok(/College Football Playoff/.test(iowa.celebration) && /First Round/.test(iowa.celebration));
+assert.strictEqual(iowa.heading, "Tennessee vs Iowa, Neyland Stadium");
+assert.strictEqual(iowa.seedAttendees, true);
+assert.strictEqual(iowa.locationPlacement, "top");
+assert.strictEqual(iowa.location.title, "Smokey Blue Lawn, space SB10");
+assert.ok(iowa.location.mapsUrl.startsWith("https://www.google.com/maps/"));
+assert.strictEqual(iowa.media, true);
+assert.strictEqual(iowa.mediaApi, lsu.mediaApi);
+assert.strictEqual(
+  JSON.stringify(iowa.items.map((item) => item.id)),
+  JSON.stringify(alabama.items.map((item) => item.id)),
+);
+assert.ok(!iowa.items.some((item) => /^ice\b|\bice$/i.test(item.name)));
+assert.ok(!iowa.items.some((item) => item.id === "mustard-bottles" || item.id === "golf-balls" || item.id === "funny-kiffin-sign"));
+assert.ok(!iowa.covered && !iowa.celebration.includes("birthday"));
+assert.ok(iowa.foodNote.startsWith("Menu: Hamburgers, Hotdogs"));
+assert.ok(!/No account and no app/i.test(JSON.stringify(iowa) + appSource));
+assert.strictEqual(fs.readFileSync("index.html", "utf8").includes('data-game="iowa"'), true);
+assert.ok(fs.readFileSync("lsu/index.html", "utf8").includes('data-game="lsu"'));
+assert.ok(fs.readFileSync("lsu/index.html", "utf8").includes('data-asset-root="../"'));
 
 assert.ok(kentucky.foodNote.includes("Grilled Chicken Teriyaki"));
 assert.strictEqual(kentucky.telegraphPath, "G10T-tailgate-Kentucky-10-26");
@@ -109,13 +132,20 @@ assert.ok(!kentucky.foodNote.includes("ketchup, mustard, and relish"));
 assert.ok(alabama.items.some((item) => item.id === "cheese-slices"));
 assert.ok(!lsu.items.some((item) => item.id === "high-noons" || item.id === "beer"));
 
-assert.strictEqual(
-  JSON.stringify(lsu.gamesMenu.map((link) => link.label)),
-  JSON.stringify(["LSU", "Kentucky", "Alabama"]),
-);
-assert.strictEqual(lsu.gamesMenu[0].href, "./");
-assert.strictEqual(lsu.gamesMenu[0].current, true);
-assert.ok(kentucky.gamesMenu.some((link) => link.label === "LSU" && link.href === "../" && !link.current));
+for (const game of [iowa, lsu, kentucky, alabama]) {
+  assert.strictEqual(
+    JSON.stringify(game.gamesMenu.map((link) => link.label)),
+    JSON.stringify(["Iowa", "LSU", "Kentucky", "Alabama"]),
+  );
+  assert.strictEqual(game.gamesMenu.filter((link) => link.current).length, 1);
+}
+assert.strictEqual(iowa.gamesMenu[0].href, "./");
+assert.strictEqual(iowa.gamesMenu[0].current, true);
+assert.ok(iowa.gamesMenu.some((link) => link.label === "LSU" && link.href === "lsu/"));
+assert.ok(lsu.gamesMenu.some((link) => link.label === "LSU" && link.current && link.href === "../lsu/"));
+assert.ok(lsu.gamesMenu.some((link) => link.label === "Iowa" && link.href === "../" && !link.current));
+assert.ok(kentucky.gamesMenu.some((link) => link.label === "Iowa" && link.href === "../" && !link.current));
+assert.ok(kentucky.gamesMenu.some((link) => link.label === "LSU" && link.href === "../lsu/" && !link.current));
 assert.ok(kentucky.gamesMenu.some((link) => link.label === "Kentucky" && link.current));
 assert.ok(alabama.gamesMenu.some((link) => link.label === "Alabama" && link.current && link.href === "../alabama/"));
 assert.ok(!lsu.pastGames && !kentucky.pastGames && !alabama.pastGames);

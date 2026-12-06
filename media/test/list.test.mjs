@@ -7,6 +7,7 @@ const PATHS = {
   lsu: "G10T-tailgate-LSU-11-08",
   kentucky: "G10T-tailgate-Kentucky-10-26",
   alabama: "G10T-tailgate-data-10-15",
+  iowa: "G10T-tailgate-Iowa-12-06",
 };
 
 function emptyBoard() {
@@ -23,6 +24,7 @@ function worker(overrides = {}, initial = {}) {
     lsu: emptyBoard(),
     kentucky: emptyBoard(),
     alabama: { revision: 1, signups: [], customItems: [], donations: [] },
+    iowa: { revision: 0, signups: [], customItems: [], donations: [] },
     ...initial,
   };
   const mf = new Miniflare({
@@ -172,6 +174,29 @@ test("a burst of list writes is limited without a new binding", async () => {
     }
     assert.equal(statuses.filter((status) => status === 200).length, 30);
     assert.equal(statuses[30], 429);
+  } finally {
+    await mf.dispose();
+  }
+});
+
+test("iowa writes go only to the Iowa list and start with the seven usual guests", async () => {
+  const { mf, calls, store } = worker();
+  try {
+    const added = await post(mf, "/v1/iowa/rsvp", { op: "add", name: "Jordan", guests: 2, note: "" });
+    assert.equal(added.status, 200);
+    assert.deepEqual(
+      store.iowa.attendees.map((row) => row.name),
+      ["Amy", "Mike", "Katie", "Morgan", "Jackson", "Braden", "Tessa", "Jordan"],
+    );
+    assert.equal(store.iowa.revision, 1);
+    const bring = await post(mf, "/v1/iowa/bring", { op: "add", itemId: "water", name: "Riley", qty: 1, note: "" });
+    assert.equal(bring.status, 200);
+    assert.equal(store.iowa.signups.length, 1);
+    assert.equal(store.lsu.attendees.length, 0);
+    assert.equal(store.kentucky.signups.length, 0);
+    assert.ok(calls.filter((call) => call.method === "POST").every((call) => call.game === "iowa"));
+    const lsuOnly = await post(mf, "/v1/iowa/bring", { op: "add", itemId: "funny-kiffin-sign", name: "Riley", qty: 1, note: "" });
+    assert.notEqual(lsuOnly.status, 200);
   } finally {
     await mf.dispose();
   }

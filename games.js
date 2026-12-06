@@ -2,6 +2,8 @@
    To add a game later (for example LSU): add one entry to the list below,
    create an empty Telegraph page, and copy alabama/index.html to
    <id>/index.html with data-game set to that id.
+   The newest game is the site root (index.html). When a newer game is added,
+   the old root game gets its own folder and is marked past.
    Never change the Alabama telegraphPath. That path is the October 17 list. */
 (function () {
   var MENU =
@@ -93,7 +95,8 @@
       seedAttendees: true,
       past: true,
       gamesMenu: [
-        { href: "../", label: "LSU" },
+        { href: "../", label: "Iowa" },
+        { href: "../lsu/", label: "LSU" },
         { href: "../kentucky/", label: "Kentucky" },
         { href: "../alabama/", label: "Alabama", current: true },
       ],
@@ -143,7 +146,8 @@
       seedAttendees: false,
       past: true,
       gamesMenu: [
-        { href: "../", label: "LSU" },
+        { href: "../", label: "Iowa" },
+        { href: "../lsu/", label: "LSU" },
         { href: "../kentucky/", label: "Kentucky", current: true },
         { href: "../alabama/", label: "Alabama" },
       ],
@@ -161,15 +165,6 @@
       banner: "Tennessee vs LSU",
       date: "Saturday, November 21, 2026",
       kickoff: "3:30 PM ET",
-      weather: {
-        place: "Knoxville",
-        latitude: 35.955,
-        longitude: -83.925,
-        gameDate: "2026-11-21",
-        timeZone: "America/New_York",
-        sourceName: "National Weather Service",
-        sourceUrl: "https://forecast.weather.gov/MapClick.php?lat=35.9550&lon=-83.9250",
-      },
       heading: "Tennessee vs LSU, Neyland Stadium",
       leads: LEADS,
       foodNote: "Menu: " + MENU + " Condiments are included: ketchup, mustard, and relish.",
@@ -188,9 +183,40 @@
       location: locationFor(),
       locationPlacement: "top",
       seedAttendees: false,
+      past: true,
+      gamesMenu: [
+        { href: "../", label: "Iowa" },
+        { href: "../lsu/", label: "LSU", current: true },
+        { href: "../kentucky/", label: "Kentucky" },
+        { href: "../alabama/", label: "Alabama" },
+      ],
+      media: true,
+      mediaApi: "https://g10t-tailgate-media.g10t-tailgate.workers.dev",
+    },
+    iowa: {
+      id: "iowa",
+      // Telegraph names a new page <title>-<MM-DD of the day it is created>.
+      // Confirm this path against the createPage result before publishing.
+      telegraphPath: "G10T-tailgate-Iowa-12-06",
+      telegraphTitle: "G10T tailgate Iowa",
+      pageTitle: "Tennessee vs Iowa",
+      description:
+        "Signup list for the Tennessee vs Iowa College Football Playoff first-round tailgate at Neyland Stadium, Saturday, December 19, 2026.",
+      celebration: "College Football Playoff \u00b7 First Round",
+      banner: "Tennessee vs Iowa",
+      date: "Saturday, December 19, 2026",
+      kickoff: "12:00 PM ET (11:00 AM CT) on ABC/ESPN",
+      heading: "Tennessee vs Iowa, Neyland Stadium",
+      leads: LEADS,
+      foodNote: "Menu: " + MENU,
+      items: itemsFor(),
+      location: locationFor(),
+      locationPlacement: "top",
+      seedAttendees: true,
       past: false,
       gamesMenu: [
-        { href: "./", label: "LSU", current: true },
+        { href: "./", label: "Iowa", current: true },
+        { href: "lsu/", label: "LSU" },
         { href: "kentucky/", label: "Kentucky" },
         { href: "alabama/", label: "Alabama" },
       ],

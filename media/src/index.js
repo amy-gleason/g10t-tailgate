@@ -1,7 +1,7 @@
 import { handleMove, migrationKey, moveBlocksWrites, noteTestNow } from "./move.js";
 import { handleListWrite } from "./list.js";
 
-const GAMES = new Set(["lsu", "kentucky"]);
+const GAMES = new Set(["lsu", "kentucky", "iowa"]);
 const PHOTO_TYPES = new Set([
   "image/jpeg",
   "image/png",
