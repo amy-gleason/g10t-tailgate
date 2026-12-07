@@ -996,6 +996,7 @@
     var manageTitle = null;
 
     function gameLabel() {
+      if (gameId === "iowa") return "Iowa";
       if (gameId === "lsu") return "LSU";
       if (gameId === "kentucky") return "Kentucky";
       if (gameId === "alabama") return "Alabama";

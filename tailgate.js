@@ -719,16 +719,6 @@
       })),
     ];
   }
-  function X(e) {
-    return H()
-      .filter((t) => t.section === e)
-      .flatMap((t) => {
-        let n = se(t.id).reduce((o, a) => o + a.qty, 0);
-        if (t.target == null) return n === 0 ? [`${t.name}: a signup`] : [];
-        let r = t.target - n;
-        return r > 0 ? [`${t.name}: ${C(r, t.singular, t.plural)}`] : [];
-      });
-  }
   function U(e, t) {
     return i(
       "div",
@@ -1048,7 +1038,7 @@
   }
   function Ye(e) {
     let t = f("", {
-        placeholder: "Chips, a speaker, napkins",
+        placeholder: e === "food" ? "Chips, slaw, cookies" : "Chips, a speaker, napkins",
         maxLength: "40",
       }),
       n = f("", { placeholder: "bags", maxLength: "24" }),
@@ -1199,16 +1189,6 @@
       }),
       l
     );
-  }
-  function z(e) {
-    return e.length === 0
-      ? i("p", { class: "lead" }, "Nothing else is still needed.")
-      : i(
-          "div",
-          null,
-          i("p", { class: "need" }, "Still needed"),
-          i("ul", { class: "needs" }, ...e.map((t) => i("li", null, t))),
-        );
   }
   function coveredList() {
     var items = game.covered || [];
@@ -1369,8 +1349,10 @@
       ...de.map(W),
       Z(
         "food",
-        "Add other food",
-        "Bringing other food? Add it in your own words.",
+        game.foodAddLabel || (de.length ? "Add other food" : "Add your own food"),
+        game.foodAddHint || (de.length
+          ? "Bringing other food? Add it in your own words."
+          : "Bringing food? Add it in your own words."),
       ),
     ),
       otherBody &&
@@ -1382,7 +1364,6 @@
       a.replaceChildren(
         ...[
           coveredList(),
-          ce.length ? z(X("drink")) : null,
           ce.length
             ? i(
                 "p",

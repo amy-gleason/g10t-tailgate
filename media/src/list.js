@@ -26,6 +26,13 @@ const GAMES = {
     seedAttendees: false,
     items: ["cheese-slices", "red-bull", "orange-vodka", "vodka", "champagne", "dolly-shots", "hard-mountain-dew", "diet-soda", "regular-soda", "water", "pineapple-juice", "cranberry-juice", "mustard-bottles", "golf-balls", "funny-kiffin-sign"],
   },
+  iowa: {
+    // Telegraph names the page <title>-<MM-DD of creation>. Confirm against createPage.
+    path: "G10T-tailgate-Iowa-12-07",
+    title: "G10T tailgate Iowa",
+    seedAttendees: true,
+    items: ["red-bull", "orange-vodka", "vodka", "champagne", "dolly-shots", "beer", "high-noons", "nutrl", "hard-mountain-dew", "diet-soda", "regular-soda", "water", "pineapple-juice", "cranberry-juice", "bloody-mary-mix", "orange-juice", "vol-bomb-cups"],
+  },
 };
 
 const LIMITS = { signups: 300, customItems: 80, donations: 300, attendees: 300 };

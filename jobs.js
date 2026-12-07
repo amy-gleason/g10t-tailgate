@@ -137,7 +137,7 @@
     var messageCount = document.getElementById("job-count-messages");
     if (messageCount) messageCount.textContent = posts ? posts + " posted" : "Notes for this game";
   }
-  var labelFor = { lsu: "LSU", kentucky: "Kentucky", alabama: "Alabama" };
+  var labelFor = { iowa: "Iowa", lsu: "LSU", kentucky: "Kentucky", alabama: "Alabama" };
   var monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   function whenParts(date) {
     var match = String(date || "").match(/([A-Za-z]+)\s+(\d{1,2})/);
