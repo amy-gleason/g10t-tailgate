@@ -197,7 +197,7 @@
       id: "iowa",
       // Telegraph names a new page <title>-<MM-DD of the day it is created>.
       // Confirm this path against the createPage result before publishing.
-      telegraphPath: "G10T-tailgate-Iowa-12-06",
+      telegraphPath: "G10T-tailgate-Iowa-12-07",
       telegraphTitle: "G10T tailgate Iowa",
       pageTitle: "Tennessee vs Iowa",
       description:

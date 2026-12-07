@@ -7,7 +7,7 @@ const PATHS = {
   lsu: "G10T-tailgate-LSU-11-08",
   kentucky: "G10T-tailgate-Kentucky-10-26",
   alabama: "G10T-tailgate-data-10-15",
-  iowa: "G10T-tailgate-Iowa-12-06",
+  iowa: "G10T-tailgate-Iowa-12-07",
 };
 
 function emptyBoard() {

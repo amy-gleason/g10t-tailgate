@@ -23,7 +23,7 @@ assert.strictEqual(
     "G10T-tailgate-data-10-15",
     "G10T-tailgate-Kentucky-10-26",
     "G10T-tailgate-LSU-11-08",
-    "G10T-tailgate-Iowa-12-06",
+    "G10T-tailgate-Iowa-12-07",
   ]),
 );
 assert.strictEqual(new Set(paths).size, 4);
