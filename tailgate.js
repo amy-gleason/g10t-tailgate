@@ -1044,7 +1044,10 @@
             : game.drinkAddPlaceholder || "Chips, a speaker, napkins",
         maxLength: "40",
       }),
-      n = f("", { placeholder: "bags", maxLength: "24" }),
+      n = f("", {
+        placeholder: e === "food" ? "bags" : game.drinkUnitPlaceholder || "bags",
+        maxLength: "24",
+      }),
       r = f(s.name, {
         placeholder: "Amy",
         maxLength: "40",
