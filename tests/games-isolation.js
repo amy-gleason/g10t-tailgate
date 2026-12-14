@@ -143,7 +143,34 @@ assert.ok(!iowa.covered && !iowa.celebration.includes("birthday"));
 assert.strictEqual(iowa.foodNote, "Catering options TBD");
 assert.strictEqual(iowa.foodAddLabel, "Add your own food");
 assert.strictEqual(iowa.foodAddHint, "Bringing food? Add it in your own words.");
+assert.strictEqual(
+  iowa.tentNote,
+  "3 tables, 2 coolers, 20 chairs, and 20 Gus's chicken biscuits (Amy ordered them). No need to bring these.",
+);
+assert.deepEqual(iowa.foodCovered, [
+  { name: "Chicken biscuits (Gus's)", by: "Amy", qty: 20, unit: "biscuits" },
+]);
+assert.strictEqual(iowa.drinkAddLabel, "Add your own drink");
+assert.strictEqual(iowa.drinkAddHint, "Bringing a drink that isn't listed? Add it in your own words.");
+assert.ok(!/chick-fil-a/i.test(JSON.stringify({
+  note: iowa.foodNote,
+  tent: iowa.tentNote,
+  covered: iowa.foodCovered,
+  label: iowa.drinkAddLabel,
+  hint: iowa.drinkAddHint,
+  items: iowa.items,
+})));
+assert.ok(iowa.leads.some((line) => line.includes("2 coolers and ice")));
+assert.strictEqual(iowa.leads, lsu.leads);
+assert.ok(!lsu.tentNote && !kentucky.tentNote && !alabama.tentNote);
+assert.ok(!lsu.foodCovered && !kentucky.foodCovered && !alabama.foodCovered);
+assert.ok(!lsu.drinkAddLabel && !kentucky.drinkAddLabel && !alabama.drinkAddLabel);
 assert.ok(appSource.includes("game.foodAddLabel"));
+assert.ok(appSource.includes('game.drinkAddLabel || "Add a drink"'));
+assert.ok(appSource.includes("game.tentNote"));
+assert.ok(appSource.includes("game.foodCovered"));
+assert.ok(fs.readFileSync("jobs.js", "utf8").includes("scrollIntoView"));
+assert.ok(fs.readFileSync("jobs.js", "utf8").includes("preventScroll"));
 assert.ok(!/Menu: Hamburgers|Ordered for 20/.test(iowa.foodNote));
 assert.ok(!/No account and no app/i.test(JSON.stringify(iowa) + appSource));
 assert.strictEqual(fs.readFileSync("index.html", "utf8").includes('data-game="iowa"'), true);

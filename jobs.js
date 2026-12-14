@@ -62,7 +62,7 @@
       class: item[5] ? "job-card hot" : "job-card",
       "data-job-card": item[0],
     }, el("span", { class: "job-mark", "aria-hidden": "true" }, item[2]), el("b", null, item[1]), count);
-    card.addEventListener("click", function () { select(item[0], true); });
+    card.addEventListener("click", function () { select(item[0], { focusTab: true, scroll: true }); });
     cards.append(card);
   });
   var heading = main.querySelector("h1");
@@ -81,7 +81,7 @@
       "aria-selected": "false",
       tabindex: "-1",
     }, el("span", { class: "job-mark", "aria-hidden": "true" }, job.mark), el("span", null, job.label));
-    tab.addEventListener("click", function () { select(job.id, false); });
+    tab.addEventListener("click", function () { select(job.id, { scroll: true }); });
     tab.addEventListener("keydown", function (event) {
       var nextIndex = null;
       if (event.key === "ArrowRight") nextIndex = (index + 1) % jobs.length;
@@ -90,8 +90,8 @@
       else if (event.key === "End") nextIndex = jobs.length - 1;
       if (nextIndex == null) return;
       event.preventDefault();
-      select(jobs[nextIndex].id, false);
-      tabs[nextIndex].focus();
+      select(jobs[nextIndex].id, { scroll: true });
+      focusTab(tabs[nextIndex]);
     });
     tabs.push(tab);
     tablist.append(tab);
@@ -111,7 +111,78 @@
       if (open) panel.hidden = false;
     });
   }
-  function select(job, focusTab) {
+  function focusTab(tab) {
+    if (!tab) return;
+    try { tab.focus({ preventScroll: true }); }
+    catch (err) { tab.focus(); }
+  }
+  function revealJob(job) {
+    var ids = sectionsFor[job] || [];
+    if (!ids.length) return;
+    document.querySelectorAll(".acc").forEach(function (acc) {
+      var id = acc.getAttribute("data-section");
+      var open = ids.indexOf(id) !== -1;
+      acc.classList.toggle("open", open);
+      var button = acc.querySelector(".acc-toggle");
+      var mark = acc.querySelector(".acc-mark");
+      var panel = acc.querySelector(".acc-panel");
+      if (button) button.setAttribute("aria-expanded", open ? "true" : "false");
+      if (mark) mark.textContent = open ? "\u2212" : "+";
+      if (panel) panel.hidden = !open;
+    });
+  }
+  var jobSection = { rsvp: "coming", bring: "food", photos: "photos", messages: "posts" };
+  var scrollGeneration = 0;
+  function scrollToJob(job, section) {
+    var generation = ++scrollGeneration;
+    if (job === "game") {
+      window.scrollTo(0, 0);
+      requestAnimationFrame(function () {
+        if (generation === scrollGeneration) window.scrollTo(0, 0);
+      });
+      return;
+    }
+    var id = section || jobSection[job];
+    if (!id) return;
+    var placed = null;
+    var stopped = false;
+    function drifted() {
+      return placed != null && Math.abs(window.scrollY - placed) > 48;
+    }
+    function go() {
+      if (generation !== scrollGeneration || stopped || drifted()) return;
+      var node = document.getElementById("acc-" + id);
+      if (!node || node.getClientRects().length === 0) return;
+      node.scrollIntoView({ block: "start", inline: "nearest", behavior: "auto" });
+      placed = window.scrollY;
+    }
+    function stop() { stopped = true; }
+    window.setTimeout(function () {
+      if (generation !== scrollGeneration) return;
+      window.addEventListener("wheel", stop, { passive: true });
+      window.addEventListener("touchmove", stop, { passive: true });
+    }, 500);
+    go();
+    requestAnimationFrame(function () { requestAnimationFrame(go); });
+    [0, 50, 150, 400, 900, 1800].forEach(function (ms) { window.setTimeout(go, ms); });
+    window.addEventListener("load", go);
+    document.querySelectorAll("img").forEach(function (img) {
+      if (!img.complete) img.addEventListener("load", go, { once: true });
+    });
+    var main = document.querySelector("main");
+    var observer = window.MutationObserver && main
+      ? new MutationObserver(function () { go(); })
+      : null;
+    if (observer) observer.observe(main, { childList: true, subtree: true });
+    window.setTimeout(function () {
+      window.removeEventListener("wheel", stop);
+      window.removeEventListener("touchmove", stop);
+      window.removeEventListener("load", go);
+      if (observer) observer.disconnect();
+    }, 8000);
+  }
+  function select(job, options) {
+    var opts = options || {};
     if (!sectionsFor[job]) job = "game";
     current = job;
     document.body.dataset.job = job;
@@ -121,10 +192,12 @@
       var on = tab.getAttribute("data-job-tab") === job;
       tab.setAttribute("aria-selected", on ? "true" : "false");
       tab.tabIndex = on ? 0 : -1;
-      if (on && focusTab) tab.focus();
+      if (on && opts.focusTab) focusTab(tab);
     });
     showPanels(sectionsFor[job] || []);
+    if (opts.scroll && job !== "game") revealJob(job);
     paintCounts();
+    if (opts.scroll) scrollToJob(job, opts.section);
   }
   function paintCounts() {
     var total = document.querySelector(".total-n");
@@ -265,14 +338,19 @@
     }
   }
 
-  var start = fromHash[(location.hash || "").replace("#", "")] || "game";
-  select(start, false);
+  function hashSection() {
+    return (location.hash || "").replace("#", "");
+  }
+  var startSection = hashSection();
+  var start = fromHash[startSection] || "game";
+  select(start, { scroll: !!fromHash[startSection], section: fromHash[startSection] ? startSection : "" });
   window.addEventListener("hashchange", function () {
-    var next = fromHash[(location.hash || "").replace("#", "")];
-    if (next) select(next, false);
+    var section = hashSection();
+    var next = fromHash[section];
+    if (next) select(next, { scroll: true, section: section });
   });
   var phoneQuery = window.matchMedia("(max-width: 899px)");
-  if (phoneQuery.addEventListener) phoneQuery.addEventListener("change", function () { select(current, false); });
+  if (phoneQuery.addEventListener) phoneQuery.addEventListener("change", function () { select(current); });
   window.setInterval(paintCounts, 1500);
   paintCounts();
 })();

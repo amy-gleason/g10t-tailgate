@@ -1038,7 +1038,10 @@
   }
   function Ye(e) {
     let t = f("", {
-        placeholder: e === "food" ? "Chips, slaw, cookies" : "Chips, a speaker, napkins",
+        placeholder:
+          e === "food"
+            ? "Chips, slaw, cookies"
+            : game.drinkAddPlaceholder || "Chips, a speaker, napkins",
         maxLength: "40",
       }),
       n = f("", { placeholder: "bags", maxLength: "24" }),
@@ -1209,6 +1212,47 @@
       ),
     );
   }
+  function tentNoteNode() {
+    if (typeof game.tentNote != "string" || !game.tentNote) return null;
+    return i(
+      "div",
+      { class: "card", id: "tent-note" },
+      i("h3", null, "Already at the tent"),
+      i("p", { class: "hint" }, game.tentNote),
+    );
+  }
+  function foodCoveredCards() {
+    var items = Array.isArray(game.foodCovered) ? game.foodCovered : [];
+    return items.map(function (item) {
+      var unit = item.unit || "";
+      var qty = item.qty;
+      var parts = [i("div", { class: "item-head" }, i("h3", null, item.name))];
+      if (qty) {
+        var bar = i("div", { class: "bar" });
+        bar.append(i("div", { class: "bar-fill", style: "width:100%" }));
+        parts.push(bar);
+        parts.push(
+          i(
+            "p",
+            { class: "progress" },
+            qty + " of " + qty + " " + unit + " claimed \u2014 all set",
+          ),
+        );
+      }
+      parts.push(i("p", { class: "hint" }, "This is all set."));
+      if (item.by) {
+        var label = qty ? item.by + " \u00B7 " + qty + " " + unit : item.by;
+        parts.push(
+          i("div", { class: "signup" }, i("p", { class: "row-title" }, label)),
+        );
+      }
+      return i(
+        "article",
+        { class: "card", "data-covered-by": item.by || "" },
+        ...parts,
+      );
+    });
+  }
   function foodIntro(text) {
     if (typeof text != "string" || text.indexOf("\n") === -1) {
       return i("p", { class: "lead" }, text);
@@ -1238,6 +1282,47 @@
       a = document.querySelector("#drinks-body"),
       u = document.querySelector("#donations-body");
     if (!t || !n || !r || !o || !a || !u) return;
+    function renderBring() {
+      let de = H().filter((c) => c.section === "food"),
+        ce = H().filter((c) => c.section === "drink");
+      o.replaceChildren(
+        foodIntro(P),
+        ...foodCoveredCards(),
+        ...de.map(W),
+        Z(
+          "food",
+          game.foodAddLabel || (de.length ? "Add other food" : "Add your own food"),
+          game.foodAddHint || (de.length
+            ? "Bringing other food? Add it in your own words."
+            : "Bringing food? Add it in your own words."),
+        ),
+      );
+      if (otherBody) {
+        otherBody.replaceChildren(
+          ...H()
+            .filter((c) => c.section === "other")
+            .map(W),
+        );
+      }
+      a.replaceChildren(
+        ...[
+          coveredList(),
+          ce.length
+            ? i(
+                "p",
+                { class: "hint" },
+                "Tap Edit or Remove on a row to change it. Please only change your own.",
+              )
+            : null,
+          ...ce.map(W),
+          Z(
+            "drink",
+            game.drinkAddLabel || "Add a drink",
+            game.drinkAddHint || "Bringing another drink? Add it in your own words.",
+          ),
+        ].filter(Boolean),
+      );
+    }
     let l = s.updated
       ? ` \xB7 updated ${s.updated.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}`
       : "";
@@ -1264,10 +1349,8 @@
           s.error ? "" : "Loading the signup list\u2026",
         ),
       ),
-        o.replaceChildren(),
-        otherBody && otherBody.replaceChildren(),
-        a.replaceChildren(),
-        u.replaceChildren());
+        u.replaceChildren(),
+        renderBring());
       return;
     }
     let d = [...e.attendees].sort((c, k) =>
@@ -1342,43 +1425,7 @@
             }),
           ),
     );
-    let de = H().filter((c) => c.section === "food"),
-      ce = H().filter((c) => c.section === "drink");
-    (o.replaceChildren(
-      foodIntro(P),
-      ...de.map(W),
-      Z(
-        "food",
-        game.foodAddLabel || (de.length ? "Add other food" : "Add your own food"),
-        game.foodAddHint || (de.length
-          ? "Bringing other food? Add it in your own words."
-          : "Bringing food? Add it in your own words."),
-      ),
-    ),
-      otherBody &&
-        otherBody.replaceChildren(
-          ...H()
-            .filter((c) => c.section === "other")
-            .map(W),
-        ),
-      a.replaceChildren(
-        ...[
-          coveredList(),
-          ce.length
-            ? i(
-                "p",
-                { class: "hint" },
-                "Tap Edit or Remove on a row to change it. Please only change your own.",
-              )
-            : null,
-          ...ce.map(W),
-          Z(
-            "drink",
-            "Add a drink",
-            "Bringing another drink? Add it in your own words.",
-          ),
-        ].filter(Boolean),
-      ));
+    renderBring();
     let T = [...e.donations].sort((c, k) =>
         c.createdAt.localeCompare(k.createdAt),
       ),
@@ -1661,7 +1708,7 @@
     var accordion = i("div", { class: "accordion", id: "sections" });
     var specs = [
       ["coming", "Who's coming", true, []],
-      ["food", "Food list", false, [i("div", { id: "food-body" })]],
+      ["food", "Food list", false, [tentNoteNode(), i("div", { id: "food-body" })]],
     ];
     if ((game.items || []).some((item) => item.section === "other")) {
       specs.push(["other", "Other items", false, [i("div", { id: "other-body" })]]);
