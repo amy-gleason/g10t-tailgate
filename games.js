@@ -211,6 +211,13 @@
       foodNote: "Catering options TBD",
       foodAddLabel: "Add your own food",
       foodAddHint: "Bringing food? Add it in your own words.",
+      tentNote:
+        "3 tables, 2 coolers, 20 chairs, and 20 Gus's chicken biscuits (Amy ordered them). No need to bring these.",
+      foodCovered: [
+        { name: "Chicken biscuits (Gus's)", by: "Amy", qty: 20, unit: "biscuits" },
+      ],
+      drinkAddLabel: "Add your own drink",
+      drinkAddHint: "Bringing a drink that isn't listed? Add it in your own words.",
       items: itemsFor()
         .filter(function (item) {
           return item.id !== "cheese-slices";

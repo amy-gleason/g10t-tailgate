@@ -144,6 +144,9 @@ body.past-game.phone-jobs[data-job="game"] .acc[data-section="photos"] .acc-pane
   .game-sheet-panel { border-radius: 20px; }
 }
 @media (max-width: 899px) {
+  html { scroll-padding-top: 8px; scroll-padding-bottom: 96px; }
+  /* Room below a short section so it can scroll to the top, past the maps. */
+  body.phone-jobs:not([data-job="game"]) #sections { padding-bottom: 100vh; }
   body.phone-jobs { padding-bottom: 84px; }
   body.phone-jobs .job-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
   body.phone-jobs[data-job="rsvp"] .job-cards,
