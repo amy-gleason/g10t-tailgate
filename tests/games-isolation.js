@@ -152,12 +152,16 @@ assert.deepEqual(iowa.foodCovered, [
 ]);
 assert.strictEqual(iowa.drinkAddLabel, "Add your own drink");
 assert.strictEqual(iowa.drinkAddHint, "Bringing a drink that isn't listed? Add it in your own words.");
+assert.strictEqual(iowa.drinkAddPlaceholder, "Lemonade, iced tea, juice");
+assert.strictEqual(iowa.drinkUnitPlaceholder, "cans");
+assert.ok(!lsu.drinkAddPlaceholder && !kentucky.drinkAddPlaceholder && !alabama.drinkAddPlaceholder);
 assert.ok(!/chick-fil-a/i.test(JSON.stringify({
   note: iowa.foodNote,
   tent: iowa.tentNote,
   covered: iowa.foodCovered,
   label: iowa.drinkAddLabel,
   hint: iowa.drinkAddHint,
+  placeholder: iowa.drinkAddPlaceholder,
   items: iowa.items,
 })));
 assert.ok(iowa.leads.some((line) => line.includes("2 coolers and ice")));

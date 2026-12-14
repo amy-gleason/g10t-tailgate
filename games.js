@@ -218,6 +218,8 @@
       ],
       drinkAddLabel: "Add your own drink",
       drinkAddHint: "Bringing a drink that isn't listed? Add it in your own words.",
+      drinkAddPlaceholder: "Lemonade, iced tea, juice",
+      drinkUnitPlaceholder: "cans",
       items: itemsFor()
         .filter(function (item) {
           return item.id !== "cheese-slices";
