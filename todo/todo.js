@@ -1,5 +1,5 @@
 /* Gleason Family To-Do. Reads its own Telegraph page directly, and saves
-   check, uncheck, and add through the tailgate Worker, like the sign-up lists. */
+   check, uncheck, and add through the shared list Worker. */
 (function () {
   "use strict";
 
@@ -94,23 +94,36 @@
   }
 
   // ----- DOM skeleton (built once so typing is never interrupted by refresh) -----
-  var header = el("header");
-  var brand = el("div", { style: "padding:16px 16px 20px" });
-  brand.insertAdjacentHTML(
-    "beforeend",
-    '<svg viewBox="0 0 168 148" width="92" height="80" role="img" aria-label="Power T"><path fill="#FF8200" d="M8 6h152v40H104v94H64V46H8V6z"/></svg>',
-  );
-  brand.append(el("p", { class: "banner" }, "Gleason Family To-Do"));
-  brand.append(el("p", { class: "celebration" }, "Shared family list"));
-  brand.append(el("div", { class: "stripe", "aria-hidden": "true" }));
-  header.append(
-    el("div", { class: "checkerboard", "aria-hidden": "true" }),
-    brand,
-    el("div", { class: "checkerboard", "aria-hidden": "true" }),
-  );
+  var header = el("header", { class: "hh-header" });
+  var scene =
+    '<svg class="hh-scene" viewBox="0 0 390 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">' +
+    '<defs><linearGradient id="hh-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9eef2"/><stop offset="1" stop-color="#f8efdc"/></linearGradient>' +
+    '<clipPath id="hh-tower"><path d="M296 40h18l5 70h-28z"/></clipPath></defs>' +
+    '<rect width="390" height="150" fill="url(#hh-sky)"/>' +
+    '<circle cx="72" cy="40" r="17" fill="#f6d38b"/>' +
+    '<g fill="#ffffff" opacity=".85"><ellipse cx="150" cy="32" rx="26" ry="7"/><ellipse cx="166" cy="27" rx="16" ry="7"/><ellipse cx="250" cy="22" rx="22" ry="6"/></g>' +
+    '<rect x="0" y="92" width="390" height="30" fill="#4f9fb5"/>' +
+    '<path d="M0 92q12-4 24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0" fill="none" stroke="#bfe3e6" stroke-width="2"/>' +
+    '<path d="M0 104q15-3 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0" fill="none" stroke="#7fbccc" stroke-width="2" opacity=".8"/>' +
+    '<path d="M0 118q40-8 100-4t120 2t170-4v34H0z" fill="#f1e2c2"/>' +
+    '<path d="M0 118q40-8 100-4t120 2t170-4" fill="none" stroke="#e2cda3" stroke-width="2"/>' +
+    '<g clip-path="url(#hh-tower)"><rect x="290" y="38" width="36" height="74" fill="#fbfaf6"/>' +
+    '<g fill="#b8403a" transform="rotate(-28 305 75)"><rect x="270" y="40" width="70" height="9"/><rect x="270" y="58" width="70" height="9"/><rect x="270" y="76" width="70" height="9"/><rect x="270" y="94" width="70" height="9"/></g></g>' +
+    '<rect x="293" y="33" width="24" height="8" rx="1" fill="#2b2f33"/><path d="M296 33v-7h18v7z" fill="#f3c969"/><path d="M294 26l11-8 11 8z" fill="#2b2f33"/>' +
+    '<rect x="292" y="104" width="26" height="8" fill="#fbfaf6"/><rect x="303" y="80" width="4" height="7" fill="#2b2f33"/>' +
+    '<g><path d="M50 128c-2-14-1-26 4-38" fill="none" stroke="#7a5a3a" stroke-width="5" stroke-linecap="round"/>' +
+    '<g fill="#4f8f78"><ellipse cx="34" cy="86" rx="20" ry="5" transform="rotate(-18 34 86)"/><ellipse cx="38" cy="74" rx="19" ry="5" transform="rotate(-55 38 74)"/>' +
+    '<ellipse cx="55" cy="68" rx="18" ry="5" transform="rotate(-90 55 68)"/><ellipse cx="71" cy="74" rx="19" ry="5" transform="rotate(-125 71 74)"/><ellipse cx="75" cy="86" rx="20" ry="5" transform="rotate(-162 75 86)"/></g>' +
+    '<circle cx="52" cy="90" r="2.5" fill="#6b4a2e"/><circle cx="57" cy="91" r="2.5" fill="#6b4a2e"/></g>' +
+    "</svg>";
+  header.insertAdjacentHTML("beforeend", scene);
+  var brand = el("div", { class: "hh-brand" });
+  brand.append(el("p", { class: "hh-kicker" }, "Hilton Head Island"));
+  brand.append(el("h1", { class: "hh-title" }, "Gleason Family To-Do"));
+  brand.append(el("p", { class: "hh-sub" }, "Shared family list"));
+  header.append(brand);
 
   var main = el("main");
-  main.append(el("h1", null, "Family to-do list"));
   main.append(el("p", { class: "lead" }, "Tap an item to check it off. Tap it again to uncheck it. Everyone with this link sees the same list."));
 
   var status = el("p", { class: "todo-status", id: "todo-status", role: "status", "aria-live": "polite" }, "Loading the list…");

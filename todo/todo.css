@@ -1,27 +1,71 @@
-/* Family to-do list. Uses the tailgate colors and header; only list styles live here. */
-.todo-status { margin: 16px 0 0; font-weight: 650; font-size: 1.125rem; }
-.todo-list { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid #d4d4d4; }
-.todo-item { border-bottom: 1px solid #d4d4d4; }
-.todo-row { display: flex; align-items: flex-start; gap: 12px; width: 100%; min-height: 60px; margin: 0; padding: 12px 4px; border: 0; background: none; color: #171717; font-family: inherit; text-align: left; cursor: pointer; }
-.todo-row:focus-visible { outline: 3px solid #171717; outline-offset: -3px; border-radius: 8px; }
-.todo-row[aria-disabled="true"] { cursor: progress; }
-.todo-box { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; margin-top: 1px; border: 3px solid #171717; border-radius: 8px; background: #fff; font-size: 1.4rem; font-weight: 900; line-height: 1; }
-.todo-text { flex: 1 1 auto; min-width: 0; }
-.todo-label { display: block; font-size: 1.2rem; font-weight: 700; overflow-wrap: anywhere; }
-.todo-meta { display: block; margin-top: 2px; color: #58595B; font-size: .95rem; font-weight: 650; }
-.todo-item.done .todo-box { background: #ff8200; border-color: #171717; }
-.todo-item.done .todo-label { text-decoration: line-through; color: #58595B; }
-.todo-subs { list-style: none; margin: 0 0 4px 30px; padding: 0 0 0 14px; border-left: 4px solid #ff8200; }
-.todo-subs .todo-item { border-bottom: 0; }
-.todo-subs .todo-item + .todo-item { border-top: 1px dashed #d4d4d4; }
-.todo-subs .todo-label { font-size: 1.1rem; }
-.todo-subs .todo-box { width: 30px; height: 30px; font-size: 1.2rem; }
-.todo-add { margin-top: 24px; }
-.todo-add h2 { font-size: 1.35rem; }
-.todo-add .btn { background: #ff8200; color: #171717; font-weight: 800; }
-.todo-error { margin: 12px 0 0; padding: 12px; border: 2px solid #9f1239; border-radius: 8px; color: #9f1239; font-weight: 700; }
-.todo-note { margin: 12px 0 0; font-weight: 700; }
-.todo-foot { margin-top: 32px; display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #58595B; font-size: .95rem; font-weight: 650; }
-.todo-foot .btn { width: auto; margin: 0; }
-.todo-done-head { margin: 32px 0 0; }
+/* Gleason Family To-Do: Hilton Head / Lowcountry look. Self-contained styles. */
+:root {
+  color-scheme: light;
+  --ocean: #1f4e6b;
+  --ocean-deep: #173a50;
+  --teal: #3f8f86;
+  --seaglass: #7fc4b4;
+  --sand: #f6efe1;
+  --sand-deep: #eadcc0;
+  --ink: #1f2d36;
+  --muted: #5b6b74;
+  --line: #e3d9c6;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: auto; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--sand); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.35; }
 [hidden] { display: none !important; }
+
+/* Header */
+header.hh-header { background: #fbf7ee; border-bottom: 1px solid var(--sand-deep); }
+.hh-scene { display: block; width: 100%; height: 150px; }
+.hh-brand { max-width: 32rem; margin: 0 auto; padding: 14px 16px 18px; text-align: center; }
+.hh-kicker { margin: 0; color: var(--teal); font-size: .8rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.hh-title { margin: 4px 0 0; color: var(--ocean); font-family: Georgia, "Times New Roman", serif; font-size: 2rem; line-height: 1.15; font-weight: 700; }
+.hh-sub { margin: 4px 0 0; color: var(--muted); font-weight: 650; font-size: .95rem; }
+
+/* Layout */
+main { max-width: 32rem; margin: 0 auto; padding: 18px 16px 48px; }
+h2 { font-size: 1.5rem; margin: 0; color: var(--ocean); }
+.lead { margin: 0; font-size: 1.1rem; color: var(--ink); }
+.hint { color: var(--muted); margin: 8px 0 0; font-size: 1.1rem; }
+
+/* Buttons and forms */
+.btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; margin-top: 12px; padding: 12px 16px; border: 0; border-radius: 12px; background: var(--ocean); color: #fff; font-family: inherit; font-weight: 700; font-size: 1.125rem; line-height: 1.2; text-align: center; cursor: pointer; }
+.btn.ghost { background: #fff; color: var(--ocean); border: 1.5px solid #c9d8df; }
+.btn.small { min-height: 48px; width: auto; margin-top: 0; padding: 10px 18px; }
+.btn:disabled { opacity: .6; }
+.btn:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.card { border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-top: 16px; background: #fff; box-shadow: 0 2px 10px rgba(31, 78, 107, .06); }
+.field { display: flex; flex-direction: column; }
+.label { font-weight: 650; }
+.input { margin-top: 8px; min-height: 56px; padding: 0 12px; border: 1.5px solid #cfd8d6; border-radius: 12px; font-family: inherit; font-size: max(16px, 1.125rem); color: var(--ink); background: #fff; }
+.input:focus { outline: 3px solid var(--seaglass); outline-offset: 1px; border-color: var(--teal); }
+.field-error { color: #9f1239; font-weight: 700; margin: 8px 0 0; }
+
+/* List */
+.todo-status { margin: 14px 0 0; font-weight: 700; font-size: 1.05rem; color: var(--ocean); }
+.todo-list { list-style: none; margin: 10px 0 0; padding: 0 12px; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 2px 10px rgba(31, 78, 107, .06); }
+.todo-item { border-bottom: 1px solid #efe7d6; }
+.todo-list > .todo-item:last-child { border-bottom: 0; }
+.todo-row { display: flex; align-items: flex-start; gap: 12px; width: 100%; min-height: 60px; margin: 0; padding: 12px 2px; border: 0; background: none; color: var(--ink); font-family: inherit; text-align: left; cursor: pointer; }
+.todo-row:focus-visible { outline: 3px solid var(--teal); outline-offset: -3px; border-radius: 10px; }
+.todo-row[aria-disabled="true"] { cursor: progress; }
+.todo-box { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; margin-top: 1px; border: 2.5px solid var(--ocean); border-radius: 50%; background: #fff; color: #fff; font-size: 1.25rem; font-weight: 900; line-height: 1; }
+.todo-text { flex: 1 1 auto; min-width: 0; }
+.todo-label { display: block; font-size: 1.2rem; font-weight: 650; overflow-wrap: anywhere; }
+.todo-meta { display: block; margin-top: 2px; color: var(--muted); font-size: .95rem; font-weight: 600; }
+.todo-item.done .todo-box { background: var(--teal); border-color: var(--teal); }
+.todo-item.done .todo-label { text-decoration: line-through; color: var(--muted); }
+.todo-subs { list-style: none; margin: 0 0 8px 30px; padding: 0 0 0 14px; border-left: 4px solid var(--seaglass); }
+.todo-subs .todo-item { border-bottom: 0; }
+.todo-subs .todo-item + .todo-item { border-top: 1px dashed var(--line); }
+.todo-subs .todo-label { font-size: 1.1rem; }
+.todo-subs .todo-box { width: 30px; height: 30px; font-size: 1.1rem; }
+.todo-add { margin-top: 24px; }
+.todo-add h2 { font-size: 1.35rem; font-family: Georgia, "Times New Roman", serif; }
+.todo-add .btn { background: var(--teal); color: #fff; font-weight: 800; }
+.todo-error { margin: 12px 0 0; padding: 12px; border: 2px solid #9f1239; border-radius: 12px; background: #fff; color: #9f1239; font-weight: 700; }
+.todo-foot { margin-top: 28px; display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted); font-size: .95rem; font-weight: 650; }
+.todo-foot .btn { width: auto; margin: 0; }
+.todo-done-head { margin: 32px 0 0; font-family: Georgia, "Times New Roman", serif; }
