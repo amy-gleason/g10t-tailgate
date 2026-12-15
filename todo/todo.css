@@ -1,0 +1,27 @@
+/* Family to-do list. Uses the tailgate colors and header; only list styles live here. */
+.todo-status { margin: 16px 0 0; font-weight: 650; font-size: 1.125rem; }
+.todo-list { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid #d4d4d4; }
+.todo-item { border-bottom: 1px solid #d4d4d4; }
+.todo-row { display: flex; align-items: flex-start; gap: 12px; width: 100%; min-height: 60px; margin: 0; padding: 12px 4px; border: 0; background: none; color: #171717; font-family: inherit; text-align: left; cursor: pointer; }
+.todo-row:focus-visible { outline: 3px solid #171717; outline-offset: -3px; border-radius: 8px; }
+.todo-row[aria-disabled="true"] { cursor: progress; }
+.todo-box { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; margin-top: 1px; border: 3px solid #171717; border-radius: 8px; background: #fff; font-size: 1.4rem; font-weight: 900; line-height: 1; }
+.todo-text { flex: 1 1 auto; min-width: 0; }
+.todo-label { display: block; font-size: 1.2rem; font-weight: 700; overflow-wrap: anywhere; }
+.todo-meta { display: block; margin-top: 2px; color: #58595B; font-size: .95rem; font-weight: 650; }
+.todo-item.done .todo-box { background: #ff8200; border-color: #171717; }
+.todo-item.done .todo-label { text-decoration: line-through; color: #58595B; }
+.todo-subs { list-style: none; margin: 0 0 4px 30px; padding: 0 0 0 14px; border-left: 4px solid #ff8200; }
+.todo-subs .todo-item { border-bottom: 0; }
+.todo-subs .todo-item + .todo-item { border-top: 1px dashed #d4d4d4; }
+.todo-subs .todo-label { font-size: 1.1rem; }
+.todo-subs .todo-box { width: 30px; height: 30px; font-size: 1.2rem; }
+.todo-add { margin-top: 24px; }
+.todo-add h2 { font-size: 1.35rem; }
+.todo-add .btn { background: #ff8200; color: #171717; font-weight: 800; }
+.todo-error { margin: 12px 0 0; padding: 12px; border: 2px solid #9f1239; border-radius: 8px; color: #9f1239; font-weight: 700; }
+.todo-note { margin: 12px 0 0; font-weight: 700; }
+.todo-foot { margin-top: 32px; display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #58595B; font-size: .95rem; font-weight: 650; }
+.todo-foot .btn { width: auto; margin: 0; }
+.todo-done-head { margin: 32px 0 0; }
+[hidden] { display: none !important; }
