@@ -1,5 +1,6 @@
 import { handleMove, migrationKey, moveBlocksWrites, noteTestNow } from "./move.js";
 import { handleListWrite } from "./list.js";
+import { handleTodoWrite } from "./todo.js";
 
 const GAMES = new Set(["lsu", "kentucky", "iowa"]);
 const PHOTO_TYPES = new Set([
@@ -533,6 +534,13 @@ export default {
     if (parts[0] === "v1" && parts.length === 3 && (parts[2] === "rsvp" || parts[2] === "bring" || parts[2] === "donations")) {
       try {
         return await handleListWrite(request, env, parts[1], parts[2], origin, json);
+      } catch {
+        return json({ error: "Could not finish that. Try again." }, 500, origin);
+      }
+    }
+    if (parts[0] === "v1" && parts.length === 3 && parts[1] === "todo" && parts[2] === "list") {
+      try {
+        return await handleTodoWrite(request, env, origin, json);
       } catch {
         return json({ error: "Could not finish that. Try again." }, 500, origin);
       }
